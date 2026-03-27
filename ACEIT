@@ -1,0 +1,145 @@
+<script>
+
+// -------- DATA -------- //
+let data = {
+    "Google": {
+        "Python": [
+            {
+                q: "What is OOP?",
+                a: "Object Oriented Programming using classes",
+                quiz: {
+                    q: "OOP stands for?",
+                    options: ["Object Oriented Programming", "Only One Program", "Open Output Program"],
+                    correct: 0
+                }
+            },
+            {
+                q: "What is list?",
+                a: "Collection of items",
+                quiz: {
+                    q: "List is?",
+                    options: ["Ordered", "Unordered", "None"],
+                    correct: 0
+                }
+            }
+        ]
+    },
+    "Amazon": {
+        "Java": [
+            {
+                q: "What is JVM?",
+                a: "Java Virtual Machine runs Java programs",
+                quiz: {
+                    q: "JVM is?",
+                    options: ["Java Virtual Machine", "Java Variable Method", "Join Virtual Mode"],
+                    correct: 0
+                }
+            }
+        ]
+    }
+};
+
+// -------- VARIABLES -------- //
+let company, role;
+let index = 0;
+let score = 0;
+let answered = false;
+
+// -------- NAVIGATION -------- //
+function selectCompany(c) {
+    company = c;
+    show("role");
+}
+
+function selectRole(r) {
+    role = r;
+    show("mode");
+}
+
+function startPractice() {
+    index = 0;
+    show("practice");
+    loadQuestion();
+}
+
+function startQuiz() {
+    index = 0;
+    score = 0;
+    show("quiz");
+    loadQuiz();
+}
+
+// -------- PRACTICE -------- //
+function loadQuestion() {
+    let q = data[company][role][index];
+
+    document.getElementById("info").innerText =
+        "Company: " + company + " | Role: " + role;
+
+    document.getElementById("questionText").innerText = q.q;
+    document.getElementById("answerText").innerText = "";
+}
+
+function showAnswer() {
+    let q = data[company][role][index];
+    document.getElementById("answerText").innerText = q.a;
+}
+
+function nextQuestion() {
+    index++;
+    if (index >= data[company][role].length) index = 0;
+    loadQuestion();
+}
+
+// -------- QUIZ -------- //
+function loadQuiz() {
+    let q = data[company][role][index].quiz;
+
+    document.getElementById("quizQuestion").innerText = q.q;
+
+    q.options.forEach((opt, i) => {
+        document.getElementById("opt" + i).innerText = opt;
+    });
+
+    document.getElementById("score").innerText = "Score: " + score;
+    document.getElementById("result").innerText = "";
+
+    answered = false;
+}
+
+function checkAnswer(i) {
+    if (answered) return;
+
+    let q = data[company][role][index].quiz;
+
+    if (i === q.correct) {
+        score++;
+        document.getElementById("result").innerText = "✅ Correct!";
+    } else {
+        document.getElementById("result").innerText = "❌ Wrong!";
+    }
+
+    answered = true;
+}
+
+function nextQuiz() {
+    index++;
+    if (index >= data[company][role].length) index = 0;
+    loadQuiz();
+}
+
+// -------- UTIL -------- //
+function show(id) {
+    ["company","role","mode","practice","quiz"].forEach(s=>{
+        document.getElementById(s).style.display = "none";
+    });
+    document.getElementById(id).style.display = "block";
+}
+
+function goHome() {
+    show("company");
+}
+
+</script>
+</body>
+</html>
